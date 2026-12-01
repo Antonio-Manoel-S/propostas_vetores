@@ -11,6 +11,8 @@ conn = psycopg2.connect(DB_URI)
 cur = conn.cursor()
 
 cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+cur.execute("CREATE EXTENSION IF NOT EXISTS unaccent;")
+
 register_vector(conn)
 conn.commit()
 
@@ -18,7 +20,7 @@ conn.commit()
 
 #-----------criacao da tabela no postgree
 
-seedPLAN = pd.read_parquet('gold_proposals.parquet')
+seedPLAN = pd.read_parquet('chunks.parquet')
 
 type_mapping = {
     "int64": "INTEGER",
@@ -87,7 +89,7 @@ if 'embeddings' not in seedPLAN.columns:
 
     # Aplica a função em toda a coluna "texto" e grava no DataFrame
     
-    seedPLAN["embeddings"] = seedPLAN["source_excerpt"].apply(gerar_embedding)
+    seedPLAN["embeddings"] = seedPLAN["text"].apply(gerar_embedding)
                                     #local do texto para vetor
     seedPLAN.to_parquet(engine="pyarrow", index=False)
 
@@ -115,3 +117,32 @@ conn.commit()
 
 #-----------INSERT da tabela parquet em cache
 
+#-----------criacao da coluna de pesquisa vetor e o index deste
+cur.execute("""
+
+CREATE OR REPLACE FUNCTION immutable_unaccent(text)
+RETURNS text AS $$
+BEGIN
+    RETURN unaccent($1);
+END;
+$$ LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE;
+
+"""
+)
+#função para permitir que o texto possa não ter accento
+
+cur.execute("""
+
+ALTER TABLE documentos
+ADD COLUMN IF NOT EXISTS search_vector tsvector
+GENERATED ALWAYS AS (to_tsvector('portuguese', immutable_unaccent(text))) STORED;
+
+
+
+CREATE INDEX IF NOT EXISTS idx_search_vector
+ON documentos USING gin(search_vector);
+
+"""
+
+)
+conn.commit()

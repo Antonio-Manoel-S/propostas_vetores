@@ -12,8 +12,8 @@ a busca semântica das propostas.
 
 ## Dados utilizados
 
-O arquivo `GOLD_PROPOSALS.xlsx` reúne propostas coletadas manualmente por outra equipe.
-Para gerar os *embeddings*, foi utilizada a coluna `source_excerpt`, que contém o trecho
+O arquivo `silver_v1_mock.xlsx` reúne propostas coletadas manualmente por outra equipe.
+Para gerar os *embeddings*, foi utilizada a coluna `text`, que contém o trecho
 completo de cada proposta.
 
 ## Etapas do processo

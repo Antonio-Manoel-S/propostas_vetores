@@ -32,23 +32,48 @@ resposta = client.models.embed_content(
 # 3. Definição da variável: converte a pergunta no vetor de busca
 vetor_da_busca = resposta.embeddings[0].values
 
-# 4. Executa a busca no pgvector usando a distância de cosseno (<=>)
+# 4. Executa a busca no pgvector usando a distância de cosseno dos vetores e keyword
 cur.execute(
     """
-    SELECT chunk_id, source_excerpt, 1 - (embeddings <=> %s::vector) AS pontuacao_similaridade
-    FROM documentos
-    ORDER BY embeddings <=> %s::vector
+    WITH vector_matches AS (
+        SELECT chunk_id, document_id, page, section, text,
+               ROW_NUMBER() OVER (ORDER BY embeddings <=> %s::vector) as rank_v
+        FROM documentos
+        ORDER BY embeddings <=> %s::vector
+        LIMIT 20
+    ),
+    keyword_matches AS (
+        SELECT chunk_id, document_id, page, section, text,
+               ROW_NUMBER() OVER (ORDER BY ts_rank(search_vector, plainto_tsquery('portuguese', unaccent(%s))) DESC) as rank_k
+        FROM documentos
+        WHERE search_vector @@ plainto_tsquery('portuguese', unaccent(%s))
+        LIMIT 20
+    )
+    SELECT 
+        COALESCE(v.chunk_id, k.chunk_id) AS chunk_id,
+        COALESCE(v.document_id, k.document_id) AS document_id,
+        COALESCE(v.page, k.page) AS page,
+        COALESCE(v.section, k.section) AS section,
+        COALESCE(v.text, k.text) AS text,
+        (
+            COALESCE(1.0 / (60 + v.rank_v), 0.0) + 
+            COALESCE(1.0 / (60 + k.rank_k), 0.0)
+        ) AS rrf_score
+    FROM vector_matches v
+    FULL OUTER JOIN keyword_matches k ON v.chunk_id = k.chunk_id
+    ORDER BY rrf_score DESC
     LIMIT 5;
     """,
-    (vetor_da_busca, vetor_da_busca)
+    (vetor_da_busca, vetor_da_busca, pergunta, pergunta)
 )
-#source_excerpt é o nome da coluna que foi gerado o embedding
 
-# 5. Recupera os resultados
+# 3. Recupera os resultados
 resultados = cur.fetchall()
 
 for linha in resultados:
     print(f"chunk_id: {linha[0]}")
-    print(f"Texto: {linha[1]}")
-    print(f"Similaridade: {linha[2]:.4f}")
+    print(f"Document_id: {linha[1]}")
+    print(f"Page: {linha[2]}")
+    print(f"Section: {linha[3]}")
+    print(f"Score RRF: {linha[5]:.4f}")
     print("-" * 30)
