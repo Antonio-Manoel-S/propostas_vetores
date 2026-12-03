@@ -1,0 +1,9 @@
+{
+    "run_id": "run_001",
+    "model_id": "gpt-4o",
+    "prompt_version": "v0.1",
+    "schema_version": "v0.1",
+    "valid_count": 10,
+    "invalid_count": 0,
+    "failures": []
+}
