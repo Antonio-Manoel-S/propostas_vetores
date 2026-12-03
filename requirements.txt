@@ -7,3 +7,5 @@ pyarrow
 flask
 gunicorn
 flask-cors
+argparse
+polars

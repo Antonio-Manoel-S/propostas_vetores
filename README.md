@@ -14,7 +14,7 @@ a busca semântica das propostas.
 
 O arquivo `silver_v1_mock.xlsx` reúne propostas coletadas manualmente por outra equipe.
 Para gerar os *embeddings*, foi utilizada a coluna `text`, que contém o trecho
-completo de cada proposta.
+completo de cada proposta. A pasta ingestionSql está apenas para os arquivos que não rodam com o site, e que servem para teste.
 
 ## Etapas do processo
 
