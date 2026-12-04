@@ -1,0 +1,218 @@
+[
+    {
+        "task": "comparacao_trechos",
+        "pair": [
+            "PRES_280001607829_01_p001_c000",
+            "GOV_250001623110_01_p002_c003"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c000",
+                "document_id": "PRES_280001607829",
+                "page": 1
+            },
+            {
+                "chunk_id": "GOV_250001623110_01_p002_c003",
+                "document_id": "GOV_250001623110",
+                "page": 2
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "analise_relacao_chunks",
+        "pair": [
+            "PRES_280001607829_01_p001_c000",
+            "PRES_280001607829_01_p001_c001"
+        ],
+        "label": "complementar",
+        "evidence": [
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c000",
+                "document_id": "PRES_280001607829_01",
+                "page": 1
+            },
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c001",
+                "document_id": "PRES_280001607829_01",
+                "page": 1
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "Análise de relação entre chunks",
+        "pair": [
+            "PRES_280001607829_01_p001_c000",
+            "GOV_250001623110_01_p001_c000"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c000",
+                "document_id": "PRES_280001607829",
+                "page": 1
+            },
+            {
+                "chunk_id": "GOV_250001623110_01_p001_c000",
+                "document_id": "GOV_250001623110",
+                "page": 1
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "comparacao_trechos",
+        "pair": [
+            "PRES_280001607829_01_p001_c000",
+            "PRES_280001607829_01_p002_c003"
+        ],
+        "label": "complementar",
+        "evidence": [
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c000",
+                "document_id": "PRES_280001607829",
+                "page": 1
+            },
+            {
+                "chunk_id": "PRES_280001607829_01_p002_c003",
+                "document_id": "PRES_280001607829",
+                "page": 2
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "Análise de relação entre chunks",
+        "pair": [
+            "GOV_250001623110_01_p002_c003",
+            "GOV_250001623110_01_p001_c000"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "GOV_250001623110_01_p002_c003",
+                "document_id": "GOV_250001623110_01",
+                "page": 2
+            },
+            {
+                "chunk_id": "GOV_250001623110_01_p001_c000",
+                "document_id": "GOV_250001623110_01",
+                "page": 1
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "Comparação de trechos de documentos governamentais",
+        "pair": [
+            "GOV_250001623110_01_p002_c003",
+            "PRES_280001607829_01_p002_c003"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "GOV_250001623110_01_p002_c003",
+                "document_id": "GOV_250001623110_01",
+                "page": 2
+            },
+            {
+                "chunk_id": "PRES_280001607829_01_p002_c003",
+                "document_id": "PRES_280001607829_01",
+                "page": 2
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "comparacao_trechos",
+        "pair": [
+            "PRES_280001607829_01_p001_c001",
+            "GOV_250001623110_01_p001_c000"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c001",
+                "document_id": "PRES_280001607829",
+                "page": 1
+            },
+            {
+                "chunk_id": "GOV_250001623110_01_p001_c000",
+                "document_id": "GOV_250001623110",
+                "page": 1
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "comparacao_trechos",
+        "pair": [
+            "PRES_280001607829_01_p001_c001",
+            "PRES_280001607829_01_p002_c003"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "PRES_280001607829_01_p001_c001",
+                "document_id": "PRES_280001607829_01",
+                "page": 1
+            },
+            {
+                "chunk_id": "PRES_280001607829_01_p002_c003",
+                "document_id": "PRES_280001607829_01",
+                "page": 2
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    },
+    {
+        "task": "comparação de trechos",
+        "pair": [
+            "GOV_250001623110_01_p001_c000",
+            "PRES_280001607829_01_p002_c003"
+        ],
+        "label": "não relacionada",
+        "evidence": [
+            {
+                "chunk_id": "GOV_250001623110_01_p001_c000",
+                "document_id": "GOV_250001623110",
+                "page": 1
+            },
+            {
+                "chunk_id": "PRES_280001607829_01_p002_c003",
+                "document_id": "PRES_280001607829",
+                "page": 2
+            }
+        ],
+        "run_id": "run_rel_001",
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_version": "v0.1",
+        "schema_version": "v0.1"
+    }
+]

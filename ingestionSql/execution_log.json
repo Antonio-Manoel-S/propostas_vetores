@@ -3,7 +3,13 @@
     "model_id": "gpt-4o",
     "prompt_version": "v0.1",
     "schema_version": "v0.1",
-    "valid_count": 10,
-    "invalid_count": 0,
-    "failures": []
+    "valid_count": 4,
+    "invalid_count": 1,
+    "failures": [
+        {
+            "chunk_id": "PRES_280001607829_01_p002_c003",
+            "error_reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "timestamp": "2026-12-04T17:34:19.123900"
+        }
+    ]
 }

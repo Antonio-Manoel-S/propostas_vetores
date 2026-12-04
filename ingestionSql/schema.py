@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Any, Optional
+from typing import List, Optional
 
 import polars as pl
 from pydantic import BaseModel, Field
@@ -15,7 +16,7 @@ SILVER_DATASET_COLUMNS = [
     "dataset_version",
 ]
 
-
+#------------------schema da proposta, onde o LLM preenche
 class ProposalSchema(BaseModel):
     is_proposal: str = Field(
         description="Obrigatório. Indica se o trecho contém uma proposta. Retorne 'sim' ou 'nao'."
@@ -35,7 +36,7 @@ class ProposalSchema(BaseModel):
         default=None, description="Prazos definidos. Retorne null/None se não houver citação explícita."
     )
 
-
+#------------------schema da tabela original (output)
 class OutputSchema(BaseModel):
     chunk_id: str
     document_id: str
@@ -88,3 +89,22 @@ def build_output_row(chunk: dict[str, Any], proposal: ProposalSchema) -> OutputS
     return OutputSchema(**silver_chunk, **proposal.model_dump()) 
 
 
+#----------------------Schema de relações
+class EvidenceItem(BaseModel):
+    chunk_id: str
+    document_id: str
+    page: int
+
+class RelationClassificationSchema(BaseModel):
+    task: str = "relation_classification"
+    pair: List[str] = Field(description="Os dois chunk_ids sendo comparados: [chunk_A, chunk_B]")
+    label: str = Field(
+        description="Veredito obrigatório: 'não relacionada', 'redundante', 'complementar', 'potencialmente incongruente', 'contraditória' ou 'indeterminada'."
+    )
+    evidence: List[EvidenceItem] = Field(
+        description="Lista de evidências que sustentam o veredito, cada uma contendo chunk_id, document_id e page."
+    )
+    run_id: Optional[str] = None
+    model_id: Optional[str] = None
+    prompt_version: Optional[str] = None
+    schema_version: Optional[str] = None

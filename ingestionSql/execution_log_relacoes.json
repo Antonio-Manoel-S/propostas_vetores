@@ -1,0 +1,18 @@
+{
+    "run_id": "run_rel_001",
+    "model_id": "gemini-3.5-flash-lite",
+    "prompt_version": "v0.1",
+    "schema_version": "v0.1",
+    "valid_count": 9,
+    "invalid_count": 1,
+    "failures": [
+        {
+            "pair": [
+                "GOV_250001623110_01_p002_c003",
+                "PRES_280001607829_01_p001_c001"
+            ],
+            "error_reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "timestamp": "2026-12-04T17:34:26.020917"
+        }
+    ]
+}
