@@ -87,6 +87,9 @@ cur.execute(
     (vetor_da_busca, vetor_da_busca, pergunta_limpa, pergunta_limpa)
 )
 #--------------------------------CÓDIGO DO INPUT SQL------------------------------------
+import json
+from datetime import datetime
+from schema import ProposalSchema, build_output_row, RetrievalOutputContract, RelationClassificationSchema, EvidenceItem
 #Recupera os resultados
 
 resultados = cur.fetchall()
@@ -98,7 +101,19 @@ resultados = cur.fetchall()
 #    print(f"Section: {linha[3]}")
 #    print(f"Score RRF: {linha[5]:.4f}")
 #    print("-" * 30)
+resultslist = []
 
+resultschema = RetrievalOutputContract(
+    query_id="q_001",
+    retrieval_strategy="hybrid_rrf",
+    top_k=len(resultados),
+    retrieved_chunk_ids=[linha[0] for linha in resultados],
+    retrieval_scores=[linha[5] for linha in resultados]
+)       
+resultslist.append(resultschema.model_dump())
+
+with open("ingestionSql/queries_extraidas.json", "w", encoding="utf-8") as f:
+    json.dump(resultslist, f, ensure_ascii=False, indent=4)
 
 #o log de execução
 exec_log = {
@@ -110,10 +125,6 @@ exec_log = {
     "invalid_count": 0,
     "failures": []
 }
-#----------------------------IMPORTAÇÃO DO SCHEMA------------------------------------
-import json
-from datetime import datetime
-from schema import ProposalSchema, build_output_row
 
 dados_processados = []
 
@@ -155,7 +166,6 @@ for linha in resultados:
         )
 
 #Converte a resposta JSON gerada pela IA para o objeto Pydantic
-        import json
         dados_llm = json.loads(response.text)
         proposta_obj = ProposalSchema(**dados_llm)
 
@@ -187,8 +197,6 @@ print(f"Processamento concluído! Válidas: {exec_log['valid_count']} | Falhas r
 
 
 #------------------------ CHAMADA PARA RELACIONAR OS PARES-----------------------------------
-
-from schema import RelationClassificationSchema, EvidenceItem
 
 chunks_list = []
 for linha in resultados:

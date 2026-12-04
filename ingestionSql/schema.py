@@ -15,6 +15,14 @@ SILVER_DATASET_COLUMNS = [
     "n_chars",
     "dataset_version",
 ]
+#------------------schema das queries
+class RetrievalOutputContract(BaseModel):
+    query_id: str
+    retrieval_strategy: str  
+    top_k: int
+    retrieved_chunk_ids: List[str]
+    retrieval_scores: List[float]
+
 
 #------------------schema da proposta, onde o LLM preenche
 class ProposalSchema(BaseModel):
